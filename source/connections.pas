@@ -285,6 +285,8 @@ var
   i: Integer;
   ExeFiles: TStringList;
 begin
+  // Modal dialogs owned by the main form have no taskbar button on Windows
+  ShowInTaskBar := stAlways;
   Width := AppSettings.ReadInt(asSessionManagerWindowWidth);
   Height := AppSettings.ReadInt(asSessionManagerWindowHeight);
   // Move to visible area if window was on a now plugged off monitor previously
