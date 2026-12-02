@@ -12,7 +12,7 @@ interface
 uses
   SysUtils, Classes, Graphics, Controls, Forms, Dialogs,
   StdCtrls, ComCtrls, SynEditHighlighter, SynHighlighterSQL,
-  SynEdit, laz.VirtualTrees, SynEditKeyCmds, ActnList, Menus,
+  SynEdit, laz.VirtualTrees, lazedittextattributes, SynEditKeyCmds, ActnList, Menus,
   dbstructures, RegExpr, EditBtn, LCLType, StrUtils, SpinEx,
   extra_controls, reformatter, Buttons, ColorBox, LCLProc, LCLIntf, lazaruscompat, FileUtil,
   vktable, generic_types;
@@ -814,7 +814,7 @@ end;
 procedure TfrmPreferences.SQLFontChange(Sender: TObject);
 var
   AttriIdx: Integer;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   Foreground, Background: TColor;
   FontStyle: Integer;
 begin
@@ -839,12 +839,12 @@ begin
     else Attri.Style := Attri.Style - [fsBold];
     if chkSQLItalic.Checked then Attri.Style := Attri.Style + [fsItalic]
     else Attri.Style := Attri.Style - [fsItalic];
-    FontStyle := Attri.IntegerStyle;
+    FontStyle := FontStylesToInt(Attri.Style);
     // Write attribute settings to in-memory color scheme
     Attri := FAppColorScheme.SynSqlSyn.Attribute[AttriIdx];
     Attri.Foreground := Foreground;
     Attri.Background := Background;
-    Attri.IntegerStyle := FontStyle;
+    Attri.Style := IntToFontStyles(FontStyle);
   end;
   Modified(Sender);
 end;
@@ -1024,7 +1024,7 @@ end;
 procedure TfrmPreferences.comboSQLColElementChange(Sender: TObject);
 var
   AttriIdx: Integer;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   Foreground, Background: TColor;
 begin
   AttriIdx := comboSQLColElement.ItemIndex;
@@ -1069,7 +1069,7 @@ end;
 procedure TfrmPreferences.SynMemoSQLSampleClick(Sender: TObject);
 var
   Token: String;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   AttriIdx: Integer;
   sm: TSynEdit;
 begin

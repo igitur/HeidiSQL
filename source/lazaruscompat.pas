@@ -11,7 +11,7 @@ unit lazaruscompat;
 interface
 
 uses
-  Classes, SysUtils, SynEdit, SynEditKeyCmds, SynEditHighlighter, laz.VirtualTrees,
+  Classes, SysUtils, SynEdit, SynEditKeyCmds, SynEditHighlighter, laz.VirtualTrees, lazedittextattributes,
   Graphics, SynCompletion
   {$IFDEF HEIDI_LINUX_QT}
   , Forms, LMessages, LResources
@@ -64,9 +64,9 @@ type
       function GetTextLen: Integer;
       function HasText: Boolean;
   end;
-  TSynHighlighterAttributesHelper = class helper for TSynHighlighterAttributes
+  TLazEditTextAttributeHelper = class helper for TLazEditTextAttribute
     public
-      procedure AssignColorAndStyle(Source: TSynHighlighterAttributes);
+      procedure AssignColorAndStyle(Source: TLazEditTextAttribute);
   end;
   TSynCompletionHelper = class helper for TSynCompletion
     public
@@ -86,6 +86,8 @@ type
   end;
 
 function CreateVirtualStringTree(AOwner: TComponent): TLazVirtualStringTree;
+function FontStylesToInt(AStyles: TFontStyles): Integer;
+function IntToFontStyles(AValue: Integer): TFontStyles;
 
 
 implementation
@@ -360,6 +362,26 @@ begin
 end;
 
 
+function FontStylesToInt(AStyles: TFontStyles): Integer;
+var
+  fs: TFontStyle;
+begin
+  Result := 0;
+  for fs := Low(TFontStyle) to High(TFontStyle) do
+    if fs in AStyles then
+      Result := Result or (1 shl Ord(fs));
+end;
+
+function IntToFontStyles(AValue: Integer): TFontStyles;
+var
+  fs: TFontStyle;
+begin
+  Result := [];
+  for fs := Low(TFontStyle) to High(TFontStyle) do
+    if (AValue and (1 shl Ord(fs))) <> 0 then
+      Include(Result, fs);
+end;
+
 function TSynEditHelper.GetTextLen: Integer;
 begin
   Result := Length(Text);
@@ -371,7 +393,7 @@ begin
   Result := not Trim(Text).IsEmpty;
 end;
 
-procedure TSynHighlighterAttributesHelper.AssignColorAndStyle(Source: TSynHighlighterAttributes);
+procedure TLazEditTextAttributeHelper.AssignColorAndStyle(Source: TLazEditTextAttribute);
 var
   bChanged: Boolean;
 begin

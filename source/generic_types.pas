@@ -4,7 +4,7 @@ unit generic_types;
 
 interface
 
-uses fpjson, jsonparser, SysUtils, RegExpr, SynEditHighlighter, SynHighlighterSQL,
+uses fpjson, jsonparser, SysUtils, RegExpr, SynEditHighlighter, SynHighlighterSQL, lazedittextattributes, lazaruscompat,
   Classes, Generics.Collections, Graphics, dbstructures;
 
 type
@@ -170,7 +170,7 @@ end;
 procedure TAppColorScheme.LoadFromSettings;
 var
   i: Integer;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   dtc: TDBDatatypeCategoryIndex;
 begin
   Name := _('Current custom settings');
@@ -179,7 +179,7 @@ begin
     Attri.Foreground := AppSettings.ReadInt(asHighlighterForeground, Attri.Name, Attri.Foreground);
     Attri.Background := AppSettings.ReadInt(asHighlighterBackground, Attri.Name, Attri.Background);
     // IntegerStyle gathers all font styles (bold, italic, ...) in one number
-    Attri.IntegerStyle := AppSettings.ReadInt(asHighlighterStyle, Attri.Name, Attri.IntegerStyle);
+    Attri.Style := IntToFontStyles(AppSettings.ReadInt(asHighlighterStyle, Attri.Name, FontStylesToInt(Attri.Style)));
   end;
   ActiveLineBackground := StringToColor(AppSettings.ReadString(asSQLColActiveLine));
   MatchingBraceBackground := StringToColor(AppSettings.ReadString(asSQLColMatchingBraceBackground));
@@ -217,14 +217,14 @@ end;
 procedure TAppColorScheme.Apply;
 var
   i: Integer;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
 begin
   // Highlighter colors
   for i:=0 to SynSqlSyn.AttrCount - 1 do begin
     Attri := SynSqlSyn.Attribute[i];
     AppSettings.WriteInt(asHighlighterForeground, Attri.Foreground, Attri.Name);
     AppSettings.WriteInt(asHighlighterBackground, Attri.Background, Attri.Name);
-    AppSettings.WriteInt(asHighlighterStyle, Attri.IntegerStyle, Attri.Name);
+    AppSettings.WriteInt(asHighlighterStyle, FontStylesToInt(Attri.Style), Attri.Name);
   end;
   // Colors sitting on a TSynEdit, not part of a highlighter
   AppSettings.WriteString(asSQLColActiveLine, ColorToString(ActiveLineBackground));

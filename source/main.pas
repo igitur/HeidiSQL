@@ -5,7 +5,7 @@ unit main;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ActnList,
+  lazedittextattributes, Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ActnList,
   ComCtrls, ExtCtrls, LCLProc, DateUtils, SynEdit, SynEditHighlighter,
   SynHighlighterSQL, SynGutterBase, SynCompletion, SynEditKeyCmds, SynEditTypes, LCLVersion,
   SynGutter, SynGutterLineNumber, SynGutterCodeFolding, StrUtils, laz.VirtualTrees,
@@ -7589,7 +7589,7 @@ var
   Editor: TSynEdit;
   Token: String;
   CaretStart, CaretTokenTypeInt: Integer;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   LineIdx, ColIdx, StartCol, EndCol: Integer;
   TableIndex: Integer;
   LineText, Word, Replacement: string;
@@ -7801,7 +7801,7 @@ procedure TMainForm.SynMemoQueryShowHint(Sender: TObject; HintInfo: PHintInfo);
 var
   Edit: TSynEdit;
   Token: String;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   TokenType, TokenStart: Integer;
   RowColPos: TPoint;
   SQLFunc: TSQLFunction;
@@ -14012,7 +14012,7 @@ var
   Editors: TComponentList;
   BaseEditor: TSynEdit;
   KeyStroke: TSynEditKeyStroke;
-  Attri: TSynHighlighterAttributes;
+  Attri: TLazEditTextAttribute;
   Shortcut1, Shortcut2: TShortcut;
 begin
   // Setup all known TSynEdit's
@@ -14081,7 +14081,7 @@ begin
     Attri.Foreground := AppColorSchemes.First.SynSqlSyn.Attribute[i].Foreground;
     Attri.Background := AppColorSchemes.First.SynSqlSyn.Attribute[i].Background;
     // IntegerStyle gathers all font styles (bold, italic, ...) in one number
-    Attri.IntegerStyle := AppColorSchemes.First.SynSqlSyn.Attribute[i].IntegerStyle;
+    Attri.Style := AppColorSchemes.First.SynSqlSyn.Attribute[i].Style;
   end;
   // Completion proposal
   {if AppSettings.ReadBool(asCompletionProposalSearchOnMid) then
