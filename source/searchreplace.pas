@@ -245,7 +245,7 @@ begin
   // Jump to replace editor
   ValidateControls(Sender);
   if comboReplace.Enabled then
-    ActiveControl := comboReplace;
+    comboReplace.TrySetFocus;
 end;
 
 
