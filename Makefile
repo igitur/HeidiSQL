@@ -61,6 +61,12 @@ build-gtk2:
 	@mkdir -p ./out/gtk2
 	@mv -v $(BIN) $(BINGTK)
 
+build-gtk3:
+	@echo "=== Building GTK3"
+	bash ./lazbuild-with-buildnr.sh $(LAZBUILD) $(OPTS) --ws=gtk3 $(LPI)
+	@mkdir -p ./out/gtk3
+	@cp -v $(BIN) ./out/gtk3/
+
 run-gtk2: build-gtk2
 	@echo "=== Running GTK2"
 	@mkdir -p ./run/locale
