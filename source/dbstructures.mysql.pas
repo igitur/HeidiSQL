@@ -1,6 +1,7 @@
 ﻿unit dbstructures.mysql;
 
 {$mode delphi}{$H+}
+{$multilinestringlineending PLATFORM}
 
 interface
 
@@ -925,8 +926,8 @@ var
       Index:           dbdtPoint;
       NativeType:      255;
       Name:            'POINT';
-      Description:     'POINT(x,y)' + sLineBreak +
-        'Constructs a WKB Point using its coordinates.';
+      Description: `POINT(x,y)
+Constructs a WKB Point using its coordinates.`;
       HasLength:       False;
       RequiresLength:  False;
       HasBinary:       False;

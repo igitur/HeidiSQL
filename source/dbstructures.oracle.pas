@@ -2,6 +2,7 @@ unit dbstructures.oracle;
 
 
 {$mode delphi}{$H+}
+{$multilinestringlineending PLATFORM}
 
 interface
 
@@ -36,8 +37,8 @@ var
       Index:           dbdtNumeric;
       Name:            'NUMBER';
       Names:           'INTEGER|INT|SMALLINT|DECIMAL|NUMERIC|DEC';
-      Description:     'NUMBER[(p[, s])]' + sLineBreak +
-        'Exact number with precision p (1 to 38) and scale s. Without precision, any value up to 38 digits.';
+      Description: `NUMBER[(p[, s])]
+Exact number with precision p (1 to 38) and scale s. Without precision, any value up to 38 digits.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -48,8 +49,8 @@ var
     (
       Index:           dbdtFloat;
       Name:            'FLOAT';
-      Description:     'FLOAT[(p)]' + sLineBreak +
-        'NUMBER subtype with binary precision p (1 to 126).';
+      Description: `FLOAT[(p)]
+NUMBER subtype with binary precision p (1 to 126).`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -82,8 +83,8 @@ var
     (
       Index:           dbdtChar;
       Name:            'CHAR';
-      Description:     'CHAR[(size [BYTE | CHAR])]' + sLineBreak +
-        'Fixed-length character data of size bytes or characters, maximum 2000 bytes.';
+      Description: `CHAR[(size [BYTE | CHAR])]
+Fixed-length character data of size bytes or characters, maximum 2000 bytes.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -95,8 +96,8 @@ var
     (
       Index:           dbdtNchar;
       Name:            'NCHAR';
-      Description:     'NCHAR[(size)]' + sLineBreak +
-        'Fixed-length Unicode character data of size characters.';
+      Description: `NCHAR[(size)]
+Fixed-length Unicode character data of size characters.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -109,8 +110,8 @@ var
       Index:           dbdtVarchar;
       Name:            'VARCHAR2';
       Names:           'VARCHAR';
-      Description:     'VARCHAR2(size [BYTE | CHAR])' + sLineBreak +
-        'Variable-length character data, maximum 4000 bytes, or 32767 bytes with MAX_STRING_SIZE = EXTENDED.';
+      Description: `VARCHAR2(size [BYTE | CHAR])
+Variable-length character data, maximum 4000 bytes, or 32767 bytes with MAX_STRING_SIZE = EXTENDED.`;
       HasLength:       True;
       RequiresLength:  True;
       HasBinary:       False;
@@ -122,8 +123,8 @@ var
     (
       Index:           dbdtNvarchar;
       Name:            'NVARCHAR2';
-      Description:     'NVARCHAR2(size)' + sLineBreak +
-        'Variable-length Unicode character data of size characters.';
+      Description: `NVARCHAR2(size)
+Variable-length Unicode character data of size characters.`;
       HasLength:       True;
       RequiresLength:  True;
       HasBinary:       False;
@@ -202,8 +203,8 @@ var
     (
       Index:           dbdtTimestamp;
       Name:            'TIMESTAMP';
-      Description:     'TIMESTAMP[(fractional_seconds_precision)]' + sLineBreak +
-        'Date and time with fractional seconds, without time zone.';
+      Description: `TIMESTAMP[(fractional_seconds_precision)]
+Date and time with fractional seconds, without time zone.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -215,8 +216,8 @@ var
     (
       Index:           dbdtDatetimeOffset;
       Name:            'TIMESTAMP WITH TIME ZONE';
-      Description:     'TIMESTAMP[(fractional_seconds_precision)] WITH TIME ZONE' + sLineBreak +
-        'Timestamp including a time zone region or offset.';
+      Description: `TIMESTAMP[(fractional_seconds_precision)] WITH TIME ZONE
+Timestamp including a time zone region or offset.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -227,8 +228,8 @@ var
     (
       Index:           dbdtDatetime2;
       Name:            'TIMESTAMP WITH LOCAL TIME ZONE';
-      Description:     'TIMESTAMP[(fractional_seconds_precision)] WITH LOCAL TIME ZONE' + sLineBreak +
-        'Timestamp normalized to the database time zone, shown in the session time zone.';
+      Description: `TIMESTAMP[(fractional_seconds_precision)] WITH LOCAL TIME ZONE
+Timestamp normalized to the database time zone, shown in the session time zone.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -239,8 +240,8 @@ var
     (
       Index:           dbdtInterval;
       Name:            'INTERVAL YEAR TO MONTH';
-      Description:     'INTERVAL YEAR[(year_precision)] TO MONTH' + sLineBreak +
-        'Period of time in years and months.';
+      Description: `INTERVAL YEAR[(year_precision)] TO MONTH
+Period of time in years and months.`;
       HasLength:       False;
       RequiresLength:  False;
       HasBinary:       False;
@@ -251,8 +252,8 @@ var
     (
       Index:           dbdtInterval;
       Name:            'INTERVAL DAY TO SECOND';
-      Description:     'INTERVAL DAY[(day_precision)] TO SECOND[(fractional_seconds_precision)]' + sLineBreak +
-        'Period of time in days, hours, minutes and seconds.';
+      Description: `INTERVAL DAY[(day_precision)] TO SECOND[(fractional_seconds_precision)]
+Period of time in days, hours, minutes and seconds.`;
       HasLength:       False;
       RequiresLength:  False;
       HasBinary:       False;
@@ -263,8 +264,8 @@ var
     (
       Index:           dbdtVarbinary;
       Name:            'RAW';
-      Description:     'RAW(size)' + sLineBreak +
-        'Variable-length binary data, maximum 2000 bytes, or 32767 bytes with MAX_STRING_SIZE = EXTENDED.';
+      Description: `RAW(size)
+Variable-length binary data, maximum 2000 bytes, or 32767 bytes with MAX_STRING_SIZE = EXTENDED.`;
       HasLength:       True;
       RequiresLength:  True;
       HasBinary:       False;

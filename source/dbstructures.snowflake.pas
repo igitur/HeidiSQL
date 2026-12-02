@@ -2,6 +2,7 @@ unit dbstructures.snowflake;
 
 
 {$mode delphi}{$H+}
+{$multilinestringlineending PLATFORM}
 
 interface
 
@@ -87,8 +88,8 @@ var
       Index:           dbdtVarbinary;
       Name:            'BINARY';
       Names:           'VARBINARY';
-      Description:     'BINARY[(length)]' + sLineBreak +
-        'Binary data, up to 8 MB or 64 MB depending on the account.';
+      Description: `BINARY[(length)]
+Binary data, up to 8 MB or 64 MB depending on the account.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -122,8 +123,8 @@ var
     (
       Index:           dbdtTime;
       Name:            'TIME';
-      Description:     'TIME[(precision)]' + sLineBreak +
-        'Time of day, with fractional seconds precision 0 to 9, default 9.';
+      Description: `TIME[(precision)]
+Time of day, with fractional seconds precision 0 to 9, default 9.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -136,8 +137,8 @@ var
       Index:           dbdtDatetime;
       Name:            'TIMESTAMP_NTZ';
       Names:           'DATETIME|TIMESTAMPNTZ|TIMESTAMP WITHOUT TIME ZONE';
-      Description:     'TIMESTAMP_NTZ[(precision)]' + sLineBreak +
-        'Date and time without time zone ("wallclock" time).';
+      Description: `TIMESTAMP_NTZ[(precision)]
+Date and time without time zone ("wallclock" time).`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -150,8 +151,8 @@ var
       Index:           dbdtDatetime2;
       Name:            'TIMESTAMP_LTZ';
       Names:           'TIMESTAMPLTZ|TIMESTAMP WITH LOCAL TIME ZONE';
-      Description:     'TIMESTAMP_LTZ[(precision)]' + sLineBreak +
-        'Timestamp stored in UTC, shown in the session time zone.';
+      Description: `TIMESTAMP_LTZ[(precision)]
+Timestamp stored in UTC, shown in the session time zone.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -163,8 +164,8 @@ var
       Index:           dbdtDatetimeOffset;
       Name:            'TIMESTAMP_TZ';
       Names:           'TIMESTAMPTZ|TIMESTAMP WITH TIME ZONE';
-      Description:     'TIMESTAMP_TZ[(precision)]' + sLineBreak +
-        'Timestamp in UTC with a time zone offset.';
+      Description: `TIMESTAMP_TZ[(precision)]
+Timestamp in UTC with a time zone offset.`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -175,8 +176,8 @@ var
     (
       Index:           dbdtTimestamp;
       Name:            'TIMESTAMP';
-      Description:     'TIMESTAMP[(precision)]' + sLineBreak +
-        'Alias for one of the TIMESTAMP_* types, TIMESTAMP_NTZ by default (parameter TIMESTAMP_TYPE_MAPPING).';
+      Description: `TIMESTAMP[(precision)]
+Alias for one of the TIMESTAMP_* types, TIMESTAMP_NTZ by default (parameter TIMESTAMP_TYPE_MAPPING).`;
       HasLength:       True;
       RequiresLength:  False;
       HasBinary:       False;
@@ -243,8 +244,8 @@ var
     (
       Index:           dbdtVector;
       Name:            'VECTOR';
-      Description:     'VECTOR(INT | FLOAT, dimension)' + sLineBreak +
-        'Vector of up to 4096 integers or floats.';
+      Description: `VECTOR(INT | FLOAT, dimension)
+Vector of up to 4096 integers or floats.`;
       HasLength:       True;
       RequiresLength:  True;
       HasBinary:       False;

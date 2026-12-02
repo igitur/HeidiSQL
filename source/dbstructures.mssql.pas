@@ -1,6 +1,7 @@
 ﻿unit dbstructures.mssql;
 
 {$mode delphi}{$H+}
+{$multilinestringlineending PLATFORM}
 
 interface
 
@@ -680,54 +681,54 @@ begin
     qChangeColumn: Result := 'ALTER COLUMN %s %s';
     qRenameColumn: Result := 'EXEC sp_rename %s, %s, ''COLUMN''';
     qAutoInc: Result := 'IDENTITY(1,1)';
-    qSetColumnComment: Result := 'IF NOT EXISTS (' + sLineBreak +
-      '    SELECT 1' + sLineBreak +
-      '    FROM fn_listextendedproperty (' + sLineBreak +
-      '        N''MS_Description'',' + sLineBreak +
-      '        N''SCHEMA'', :EscapedSchema,' + sLineBreak +
-      '        N''TABLE'',  :EscapedName,' + sLineBreak +
-      '        N''COLUMN'', :TargetColumn' + sLineBreak +
-      '    )' + sLineBreak +
-      ')' + sLineBreak +
-      'BEGIN' + sLineBreak +
-      '    EXEC sys.sp_addextendedproperty' + sLineBreak +
-      '        @name        = N''MS_Description'',' + sLineBreak +
-      '        @value       = :NewComment,' + sLineBreak +
-      '        @level0type  = N''SCHEMA'', @level0name = :EscapedSchema,' + sLineBreak +
-      '        @level1type  = N''TABLE'',  @level1name = :EscapedName,' + sLineBreak +
-      '        @level2type  = N''COLUMN'', @level2name = :TargetColumn' + sLineBreak +
-      'END' + sLineBreak +
-      'ELSE BEGIN' + sLineBreak +
-      '    EXEC sys.sp_updateextendedproperty' + sLineBreak +
-      '        @name        = N''MS_Description'',' + sLineBreak +
-      '        @value       = :NewComment,' + sLineBreak +
-      '        @level0type  = N''SCHEMA'', @level0name = :EscapedSchema,' + sLineBreak +
-      '        @level1type  = N''TABLE'',  @level1name = :EscapedName,' + sLineBreak +
-      '        @level2type  = N''COLUMN'', @level2name = :TargetColumn' + sLineBreak +
-      'END';
-    qSetTableComment: Result := 'IF NOT EXISTS (' + sLineBreak +
-      '    SELECT 1' + sLineBreak +
-      '    FROM fn_listextendedproperty (' + sLineBreak +
-      '        N''MS_Description'',' + sLineBreak +
-      '        N''SCHEMA'', :EscapedSchema,' + sLineBreak +
-      '        N''TABLE'',  :EscapedName,' + sLineBreak +
-      '        NULL, NULL' + sLineBreak +
-      '    )' + sLineBreak +
-      ')' + sLineBreak +
-      'BEGIN' + sLineBreak +
-      '    EXEC sys.sp_addextendedproperty' + sLineBreak +
-      '        @name        = N''MS_Description'',' + sLineBreak +
-      '        @value       = :NewComment,' + sLineBreak +
-      '        @level0type  = N''SCHEMA'', @level0name = :EscapedSchema,' + sLineBreak +
-      '        @level1type  = N''TABLE'',  @level1name = :EscapedName' + sLineBreak +
-      'END' + sLineBreak +
-      'ELSE BEGIN' + sLineBreak +
-      '    EXEC sys.sp_updateextendedproperty' + sLineBreak +
-      '        @name        = N''MS_Description'',' + sLineBreak +
-      '        @value       = :NewComment,' + sLineBreak +
-      '        @level0type  = N''SCHEMA'', @level0name = :EscapedSchema,' + sLineBreak +
-      '        @level1type  = N''TABLE'',  @level1name = :EscapedName' + sLineBreak +
-      'END';
+    qSetColumnComment: Result := `IF NOT EXISTS (
+    SELECT 1
+    FROM fn_listextendedproperty (
+        N'MS_Description',
+        N'SCHEMA', :EscapedSchema,
+        N'TABLE',  :EscapedName,
+        N'COLUMN', :TargetColumn
+    )
+)
+BEGIN
+    EXEC sys.sp_addextendedproperty
+        @name        = N'MS_Description',
+        @value       = :NewComment,
+        @level0type  = N'SCHEMA', @level0name = :EscapedSchema,
+        @level1type  = N'TABLE',  @level1name = :EscapedName,
+        @level2type  = N'COLUMN', @level2name = :TargetColumn
+END
+ELSE BEGIN
+    EXEC sys.sp_updateextendedproperty
+        @name        = N'MS_Description',
+        @value       = :NewComment,
+        @level0type  = N'SCHEMA', @level0name = :EscapedSchema,
+        @level1type  = N'TABLE',  @level1name = :EscapedName,
+        @level2type  = N'COLUMN', @level2name = :TargetColumn
+END`;
+    qSetTableComment: Result := `IF NOT EXISTS (
+    SELECT 1
+    FROM fn_listextendedproperty (
+        N'MS_Description',
+        N'SCHEMA', :EscapedSchema,
+        N'TABLE',  :EscapedName,
+        NULL, NULL
+    )
+)
+BEGIN
+    EXEC sys.sp_addextendedproperty
+        @name        = N'MS_Description',
+        @value       = :NewComment,
+        @level0type  = N'SCHEMA', @level0name = :EscapedSchema,
+        @level1type  = N'TABLE',  @level1name = :EscapedName
+END
+ELSE BEGIN
+    EXEC sys.sp_updateextendedproperty
+        @name        = N'MS_Description',
+        @value       = :NewComment,
+        @level0type  = N'SCHEMA', @level0name = :EscapedSchema,
+        @level1type  = N'TABLE',  @level1name = :EscapedName
+END`;
     // Server configuration options, no session scope. Names are required for sp_configure.
     qSessionVariables, qGlobalVariables: Result := IfThen(
       FServerVersion >= 900,
