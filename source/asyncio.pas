@@ -1,10 +1,9 @@
 unit asyncio;
 
-// Background file writes. The async/await/sync keywords need the Unleashed
-// compiler, which always defines UNLEASHED. Other compilers get a plain
-// synchronous write, so one source tree builds with both.
+// Background file writes using the Unleashed compiler's async/await keywords.
+// The project builds only with the Unleashed compiler.
 
-{$IFDEF UNLEASHED}{$mode unleashed}{$ENDIF}
+{$mode unleashed}
 {$H+}
 
 interface
@@ -12,14 +11,13 @@ interface
 uses
   Classes;
 
-// Writes the whole stream to FileName. On Unleashed the write runs on a worker
-// thread while the calling thread keeps pumping messages, so the UI stays
-// responsive. Write errors (for example EFCreateError) are re-raised here.
+// Writes the whole stream to FileName on a worker thread while the calling
+// thread keeps pumping messages, so the UI stays responsive. Write errors
+// (for example EFCreateError) are re-raised here.
 procedure SaveStreamToFileAsync(S: TStream; const FileName: String);
 
 implementation
 
-{$IFDEF UNLEASHED}
 uses
   SysUtils, Forms;
 
@@ -49,22 +47,5 @@ begin
   end;
   await Writing;
 end;
-{$ELSE}
-uses
-  SysUtils;
-
-procedure SaveStreamToFileAsync(S: TStream; const FileName: String);
-var
-  F: TFileStream;
-begin
-  F := TFileStream.Create(FileName, fmCreate);
-  try
-    S.Position := 0;
-    F.CopyFrom(S, S.Size);
-  finally
-    F.Free;
-  end;
-end;
-{$ENDIF}
 
 end.
