@@ -8,7 +8,7 @@ uses
   SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, ExtCtrls, Menus, ComCtrls, laz.VirtualTrees, SynExportHTML,
   extra_controls, dbstructures, lazaruscompat, RegExpr, StrUtils, comboex, EditBtn, Buttons, LCLIntf,
-  extfiledialog, generic_types;
+  extfiledialog, generic_types, asyncio;
 
 type
   TGridExportFormat = (
@@ -1253,7 +1253,7 @@ begin
       StreamToClipboard(S, HTML);
     end else begin
       try
-        S.SaveToFile(Filename);
+        SaveStreamToFileAsync(S, Filename);
         if chkOpenFile.Checked then
           OpenDocument(editFilename.Text);
       except
